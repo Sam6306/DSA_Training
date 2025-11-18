@@ -1,15 +1,17 @@
-package basic;
-
-import java.util.Scanner;
+package recursion;
 
 public class factorial {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n=sc.nextInt();
-        int fact=1;
-        for(int i=1;i<=n;i++){
-            fact*=i;
+    static void fact(int n,int result){
+        if(n==1){
+            System.out.println(result);
+            return;
         }
-        System.out.println("fact:"+fact);
+        System.out.println(result);
+        fact(n-1, result*n);
+        System.out.println(result);
+    }
+    public static void main(String[] args) {
+        fact(5 ,1);
+
     }
 }
